@@ -505,7 +505,7 @@ func TestOpenTelemetry_histogramAggregation(t *testing.T) {
 			registry := RegisterOpenTelemetry(t.Context(), &cfg)
 			require.NotNil(t, registry)
 
-			registry.EntryPointReqDurationHistogram().With("entrypoint", "test").Observe(1)
+			registry.EntryPointReqDurationHistogram().With(nil, "entrypoint", "test").Observe(1)
 
 			// Shutdown flushes the metrics.
 			StopOpenTelemetry()
